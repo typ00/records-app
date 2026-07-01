@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f5f7;
+    color: #1f2430;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+header {
+    margin-bottom: 32px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+}
+
+.subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.form-card, .list-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.form-card h2, .list-card h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #4f46e5;
+    color: white;
+}
+
+button:hover {
+    background: #4338ca;
+}
+
+button.secondary {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+button.secondary:hover {
+    background: #d1d5db;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.record-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.record-info h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.record-info p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.record-actions button {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.record-actions .delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.record-actions .delete-btn:hover {
+    background: #fecaca;
+}
+
+.record-actions .edit-btn {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.record-actions .edit-btn:hover {
+    background: #c7d2fe;
+}
+
+.empty-state {
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 0;
+}
