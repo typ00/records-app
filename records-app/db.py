@@ -19,7 +19,7 @@ def get_connection():
 
 
 def init_db():
-    """Create the records table if it doesn't already exist."""
+    """Create the students table if it doesn't already exist."""
     schema_path = os.path.join(os.path.dirname(__file__), "schema.sql")
     with open(schema_path, "r") as f:
         schema_sql = f.read()
@@ -33,70 +33,116 @@ def init_db():
         conn.close()
 
 
-def fetch_all_records():
+def _serialize(row):
+    """Convert a DB row (RealDictRow) into a JSON-safe dict."""
+    if row is None:
+        return None
+    out = dict(row)
+    if "gpa" in out and out["gpa"] is not None:
+        out["gpa"] = float(out["gpa"])
+    if "created_at" in out and out["created_at"] is not None:
+        out["created_at"] = out["created_at"].isoformat()
+    return out
+
+
+def fetch_all_students():
     conn = get_connection()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-            cur.execute("SELECT * FROM records ORDER BY created_at DESC;")
-            return cur.fetchall()
+            cur.execute("SELECT * FROM students ORDER BY created_at DESC;")
+            return [_serialize(r) for r in cur.fetchall()]
     finally:
         conn.close()
 
 
-def fetch_record(record_id):
+def fetch_student(student_id):
     conn = get_connection()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-            cur.execute("SELECT * FROM records WHERE id = %s;", (record_id,))
-            return cur.fetchone()
+            cur.execute("SELECT * FROM students WHERE id = %s;", (student_id,))
+            return _serialize(cur.fetchone())
     finally:
         conn.close()
 
 
-def create_record(name, email, notes):
+def create_student(data):
     conn = get_connection()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute(
                 """
-                INSERT INTO records (name, email, notes)
-                VALUES (%s, %s, %s)
+                INSERT INTO students (
+                    student_id, first_name, last_name, email, phone,
+                    course, year_level, gpa, address, notes
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING *;
                 """,
-                (name, email, notes),
+                (
+                    data["student_id"],
+                    data["first_name"],
+                    data["last_name"],
+                    data.get("email") or None,
+                    data.get("phone") or None,
+                    data.get("course") or None,
+                    data.get("year_level") or None,
+                    data.get("gpa") if data.get("gpa") is not None else 0,
+                    data.get("address") or None,
+                    data.get("notes") or None,
+                ),
             )
-            new_record = cur.fetchone()
+            new_row = _serialize(cur.fetchone())
         conn.commit()
-        return new_record
+        return new_row
     finally:
         conn.close()
 
 
-def update_record(record_id, name, email, notes):
+def update_student(student_id, data):
     conn = get_connection()
     try:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             cur.execute(
                 """
-                UPDATE records
-                SET name = %s, email = %s, notes = %s
+                UPDATE students SET
+                    student_id = %s,
+                    first_name = %s,
+                    last_name = %s,
+                    email = %s,
+                    phone = %s,
+                    course = %s,
+                    year_level = %s,
+                    gpa = %s,
+                    address = %s,
+                    notes = %s
                 WHERE id = %s
                 RETURNING *;
                 """,
-                (name, email, notes, record_id),
+                (
+                    data["student_id"],
+                    data["first_name"],
+                    data["last_name"],
+                    data.get("email") or None,
+                    data.get("phone") or None,
+                    data.get("course") or None,
+                    data.get("year_level") or None,
+                    data.get("gpa") if data.get("gpa") is not None else 0,
+                    data.get("address") or None,
+                    data.get("notes") or None,
+                    student_id,
+                ),
             )
-            updated = cur.fetchone()
+            updated = _serialize(cur.fetchone())
         conn.commit()
         return updated
     finally:
         conn.close()
 
 
-def delete_record(record_id):
+def delete_student(student_id):
     conn = get_connection()
     try:
         with conn.cursor() as cur:
-            cur.execute("DELETE FROM records WHERE id = %s;", (record_id,))
+            cur.execute("DELETE FROM students WHERE id = %s;", (student_id,))
             deleted = cur.rowcount
         conn.commit()
         return deleted > 0
