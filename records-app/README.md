@@ -1,16 +1,18 @@
-# Records Manager
+# Aurora — Student Records System
 
-A simple full-stack app for storing and managing records.
+A full-stack student records app with a fluid, animated, glassmorphic frontend
+and a Python/Flask + PostgreSQL backend.
 
 - **Backend:** Python (Flask) with a REST API
 - **Database:** PostgreSQL (via `psycopg2`)
-- **Frontend:** Plain HTML/CSS/JavaScript (no frameworks, no build step)
+- **Frontend:** Plain HTML / CSS / JavaScript — no frameworks, no build step
 
 ## What it does
 
-A single page where you can add, view, edit, and delete "records" (name, email,
-notes). Every action calls the Flask API, which reads and writes rows in a
-PostgreSQL table.
+Manage students: add, view, edit, and delete students with full details
+(student ID, name, email, phone, course, year, GPA, address, notes). Search,
+filter by year, switch between grid/list views, and enjoy a parallax animated
+UI with glassmorphism, card tilt effects, and smooth transitions.
 
 ## Requirements
 
@@ -20,11 +22,7 @@ PostgreSQL table.
 
 ## Setup instructions
 
-### 1. Unzip the project
-
-Unzip `records-app.zip` and open a terminal inside the resulting `records-app/` folder.
-
-### 2. Create a PostgreSQL database
+### 1. Create a PostgreSQL database
 
 If you don't already have one, create a database for this app. In a terminal
 with `psql` available:
@@ -33,24 +31,17 @@ with `psql` available:
 createdb records_db
 ```
 
-(Or open `psql` and run `CREATE DATABASE records_db;`)
-
-### 3. Create a virtual environment and install dependencies
+### 2. Create a virtual environment and install dependencies
 
 ```bash
+cd records-app
 python3 -m venv venv
 source venv/bin/activate      # on Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
 ```
 
-### 4. Configure your database connection
-
-Copy the example env file and fill in your actual PostgreSQL credentials:
-
-```bash
-cp .env.example .env
-```
+### 3. Configure your database connection
 
 Edit `.env`:
 
@@ -64,13 +55,13 @@ DB_USER=postgres
 DB_PASSWORD=your_password_here
 ```
 
-### 5. Run the app
+### 4. Run the app
 
 ```bash
 python app.py
 ```
 
-On first run, the app automatically creates the `records` table in your
+On first run, the app automatically creates the `students` table in your
 database (from `schema.sql`) if it doesn't exist yet.
 
 You should see output like:
@@ -79,7 +70,7 @@ You should see output like:
 * Running on http://0.0.0.0:5000
 ```
 
-### 6. Open it in your browser
+### 5. Open it in your browser
 
 Go to:
 
@@ -87,18 +78,15 @@ Go to:
 http://localhost:5000
 ```
 
-You can now add, edit, and delete records — everything is saved in your
-PostgreSQL database.
-
 ## Project structure
 
 ```
 records-app/
 ├── app.py              # Flask app and API routes
 ├── db.py                # Database connection + queries
-├── schema.sql            # SQL to create the records table
+├── schema.sql            # SQL to create the students table
 ├── requirements.txt       # Python dependencies
-├── .env.example           # Template for your DB credentials
+├── .env                   # Database credentials
 ├── templates/
 │   └── index.html         # Main page
 └── static/
@@ -108,13 +96,13 @@ records-app/
 
 ## API reference
 
-| Method | Path                  | Description          |
-|--------|-----------------------|-----------------------|
-| GET    | `/api/records`        | List all records      |
-| GET    | `/api/records/<id>`   | Get a single record    |
-| POST   | `/api/records`        | Create a new record     |
-| PUT    | `/api/records/<id>`   | Update a record          |
-| DELETE | `/api/records/<id>`   | Delete a record           |
+| Method | Path                        | Description          |
+|--------|-----------------------------|----------------------|
+| GET    | `/api/students`             | List all students    |
+| GET    | `/api/students/<id>`        | Get a single student |
+| POST   | `/api/students`             | Create a new student |
+| PUT    | `/api/students/<id>`        | Update a student     |
+| DELETE | `/api/students/<id>`        | Delete a student     |
 
 ## Troubleshooting
 
